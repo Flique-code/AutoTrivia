@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz - Question {{ question_num }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Progress Section -->
+        <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="mb-0">
+                    <i class="fas fa-question-circle text-primary me-2"></i>
+                    Car Knowledge Quiz
+                </h2>
+                <span class="badge bg-secondary fs-6">
+                    Question {{ question_num }} of {{ total_questions }}
+                </span>
+            </div>
+            <div class="progress" style="height: 8px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: {{ progress }}%"></div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">{{ question.question }}</h3>
+                
+                <form method="POST" action="{{ url_for('submit_answer') }}" id="quizForm">
+                    <div class="row g-3">
+                        {% for option in question.options %}
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="answer" 
+                                           id="option{{ loop.index }}" value="{{ option }}" required>
+                                    <label class="form-check-label w-100 p-3 border rounded hover-option" 
+                                           for="option{{ loop.index }}">
+                                        <strong>{{ loop.index }}.</strong> {{ option }}
+                                    </label>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-home me-1"></i>Back to Home
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {% if question_num < total_questions %}
+                                    Next Question <i class="fas fa-arrow-right ms-1"></i>
+                                {% else %}
+                                    Finish Quiz <i class="fas fa-flag-checkered ms-1"></i>
+                                {% endif %}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quiz Stats -->
+        <div class="row mt-4 text-center">
+            <div class="col-md-4">
+                <div class="small text-muted">
+                    <i class="fas fa-clock me-1"></i>Current Score
+                </div>
+                <div class="h5 text-primary">{{ session.score or 0 }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-muted">
+                    <i class="fas fa-list me-1"></i>Questions Answered
+                </div>
+                <div class="h5 text-info">{{ session.answers|length if session.answers else 0 }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-muted">
+                    <i class="fas fa-percent me-1"></i>Current Accuracy
+                </div>
+                <div class="h5 text-success">
+                    {% if session.answers and session.answers|length > 0 %}
+                        {{ "%.0f"|format(((session.score or 0) / session.answers|length) * 100) }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

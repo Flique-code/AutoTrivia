@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Results{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Results Header -->
+        <div class="text-center mb-4">
+            <div class="mb-3">
+                {% if percentage >= 80 %}
+                    <i class="fas fa-trophy text-warning" style="font-size: 4rem;"></i>
+                {% elif percentage >= 60 %}
+                    <i class="fas fa-medal text-success" style="font-size: 4rem;"></i>
+                {% else %}
+                    <i class="fas fa-certificate text-primary" style="font-size: 4rem;"></i>
+                {% endif %}
+            </div>
+            <h1 class="display-4 fw-bold">Quiz Complete!</h1>
+            <p class="lead text-muted">Here are your results</p>
+        </div>
+
+        <!-- Score Summary -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body text-center p-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h3 class="text-primary mb-1">{{ score }}</h3>
+                        <div class="text-muted">Correct Answers</div>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-info mb-1">{{ total }}</h3>
+                        <div class="text-muted">Total Questions</div>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-{{ 'success' if percentage >= 70 else 'warning' if percentage >= 50 else 'danger' }} mb-1">
+                            {{ "%.0f"|format(percentage) }}%
+                        </h3>
+                        <div class="text-muted">Accuracy</div>
+                    </div>
+                </div>
+
+                <!-- Performance Message -->
+                <div class="mt-4">
+                    {% if percentage >= 80 %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-star me-2"></i>
+                            <strong>Excellent!</strong> You're a true car enthusiast with outstanding knowledge!
+                        </div>
+                    {% elif percentage >= 60 %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-thumbs-up me-2"></i>
+                            <strong>Great job!</strong> You have solid automotive knowledge!
+                        </div>
+                    {% elif percentage >= 40 %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>Not bad!</strong> Keep learning about cars to improve your score!
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-book me-2"></i>
+                            <strong>Keep studying!</strong> There's always more to learn about automotive world!
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Results -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-transparent">
+                <h4 class="mb-0">
+                    <i class="fas fa-list-alt me-2"></i>
+                    Detailed Results
+                </h4>
+            </div>
+            <div class="card-body">
+                {% for answer in answers %}
+                    <div class="mb-3 p-3 border rounded {{ 'bg-success bg-opacity-10 border-success' if answer.is_correct else 'bg-danger bg-opacity-10 border-danger' }}">
+                        <div class="d-flex align-items-start">
+                            <div class="me-3 mt-1">
+                                {% if answer.is_correct %}
+                                    <i class="fas fa-check-circle text-success"></i>
+                                {% else %}
+                                    <i class="fas fa-times-circle text-danger"></i>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-2">{{ answer.question }}</h6>
+                                <div class="small">
+                                    <div class="mb-1">
+                                        <strong>Your answer:</strong> 
+                                        <span class="{{ 'text-success' if answer.is_correct else 'text-danger' }}">
+                                            {{ answer.selected }}
+                                        </span>
+                                    </div>
+                                    {% if not answer.is_correct %}
+                                        <div>
+                                            <strong>Correct answer:</strong> 
+                                            <span class="text-success">{{ answer.correct }}</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="text-center">
+            <a href="{{ url_for('restart_quiz') }}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-redo me-1"></i>Take Quiz Again
+            </a>
+            <a href="{{ url_for('garage') }}" class="btn btn-success btn-lg me-3">
+                <i class="fas fa-warehouse me-1"></i>Visit My Garage
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+                <i class="fas fa-home me-1"></i>Back to Home
+            </a>
+        </div>
+
+        <!-- Share Results (Optional) -->
+        <div class="text-center mt-4">
+            <p class="text-muted small">
+                <i class="fas fa-share-alt me-1"></i>
+                Share your result: I scored {{ score }}/{{ total }} ({{ "%.0f"|format(percentage) }}%) on the Car Quiz!
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

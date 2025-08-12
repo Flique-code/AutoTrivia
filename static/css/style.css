@@ -1,0 +1,139 @@
+/* Custom styles for Car Quiz & Collector */
+
+/* Automotive themed colors and gradients */
+:root {
+    --car-red: #dc2626;
+    --car-blue: #1e40af;
+    --car-silver: #9ca3af;
+    --car-gold: #f59e0b;
+}
+
+/* Hover effects for quiz options */
+.hover-option {
+    transition: all 0.2s ease;
+    cursor: pointer;
+    background: var(--bs-body-bg);
+}
+
+.hover-option:hover {
+    background: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary) !important;
+    transform: translateY(-2px);
+}
+
+.form-check-input:checked + .hover-option {
+    background: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary) !important;
+    color: var(--bs-primary);
+}
+
+/* Enhanced card hover effects */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* Progress bar styling */
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+/* Custom badge styling */
+.badge {
+    font-weight: 500;
+}
+
+/* Automotive icon styling */
+.fas.fa-car, 
+.fas.fa-warehouse, 
+.fas.fa-trophy,
+.fas.fa-medal {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Enhanced button hover effects */
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Custom alert styling */
+.alert {
+    border: none;
+    border-radius: 10px;
+}
+
+/* Responsive text sizing */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Loading animation for quiz transitions */
+.quiz-transition {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Garage collection styling */
+.bg-success.bg-opacity-10 {
+    position: relative;
+}
+
+.bg-success.bg-opacity-10::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    background: var(--bs-success);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.2);
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Navbar enhancement */
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bs-body-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-primary);
+}

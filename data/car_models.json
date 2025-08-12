@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Lamborghini Aventador",
+    "manufacturer": "Lamborghini",
+    "type": "Supercar",
+    "year": "2011-2022",
+    "description": "Flagship V12 supercar with aggressive styling"
+  },
+  {
+    "id": 2,
+    "name": "Ferrari 488 GTB",
+    "manufacturer": "Ferrari",
+    "type": "Sports Car",
+    "year": "2015-2019",
+    "description": "Twin-turbo V8 mid-engine sports car"
+  },
+  {
+    "id": 3,
+    "name": "Porsche 911 GT3",
+    "manufacturer": "Porsche",
+    "type": "Sports Car",
+    "year": "2021+",
+    "description": "Track-focused naturally aspirated sports car"
+  },
+  {
+    "id": 4,
+    "name": "McLaren 720S",
+    "manufacturer": "McLaren",
+    "type": "Supercar",
+    "year": "2017+",
+    "description": "Carbon fiber supercar with active aerodynamics"
+  },
+  {
+    "id": 5,
+    "name": "Nissan GT-R",
+    "manufacturer": "Nissan",
+    "type": "Sports Car",
+    "year": "2007+",
+    "description": "All-wheel drive twin-turbo performance car"
+  },
+  {
+    "id": 6,
+    "name": "BMW M3",
+    "manufacturer": "BMW",
+    "type": "Sports Sedan",
+    "year": "2021+",
+    "description": "High-performance luxury sports sedan"
+  },
+  {
+    "id": 7,
+    "name": "Audi R8",
+    "manufacturer": "Audi",
+    "type": "Supercar",
+    "year": "2015+",
+    "description": "V10 mid-engine supercar with Quattro AWD"
+  },
+  {
+    "id": 8,
+    "name": "Ford Mustang Shelby GT500",
+    "manufacturer": "Ford",
+    "type": "Muscle Car",
+    "year": "2020+",
+    "description": "Supercharged V8 American muscle car"
+  },
+  {
+    "id": 9,
+    "name": "Chevrolet Corvette Z06",
+    "manufacturer": "Chevrolet",
+    "type": "Sports Car",
+    "year": "2023+",
+    "description": "Mid-engine American sports car with LT6 V8"
+  },
+  {
+    "id": 10,
+    "name": "Mercedes-AMG GT",
+    "manufacturer": "Mercedes-AMG",
+    "type": "Sports Car",
+    "year": "2014+",
+    "description": "Twin-turbo V8 grand tourer"
+  },
+  {
+    "id": 11,
+    "name": "Subaru WRX STI",
+    "manufacturer": "Subaru",
+    "type": "Rally Car",
+    "year": "2022+",
+    "description": "Turbocharged all-wheel drive rally-bred sedan"
+  },
+  {
+    "id": 12,
+    "name": "Dodge Challenger SRT Hellcat",
+    "manufacturer": "Dodge",
+    "type": "Muscle Car",
+    "year": "2015+",
+    "description": "Supercharged V8 retro muscle car"
+  }
+]

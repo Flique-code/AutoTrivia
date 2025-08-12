@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "question": "Which Italian manufacturer produces the Aventador?",
+    "options": ["Ferrari", "Lamborghini", "Maserati", "Alfa Romeo"],
+    "correct_answer": "Lamborghini"
+  },
+  {
+    "id": 2,
+    "question": "What does BMW stand for?",
+    "options": ["Bavarian Motor Works", "Berlin Motor Works", "British Motor Works", "Brussels Motor Works"],
+    "correct_answer": "Bavarian Motor Works"
+  },
+  {
+    "id": 3,
+    "question": "Which car manufacturer produces the Mustang?",
+    "options": ["Chevrolet", "Dodge", "Ford", "Plymouth"],
+    "correct_answer": "Ford"
+  },
+  {
+    "id": 4,
+    "question": "What is the top speed of a Bugatti Chiron?",
+    "options": ["261 mph", "304 mph", "285 mph", "267 mph"],
+    "correct_answer": "304 mph"
+  },
+  {
+    "id": 5,
+    "question": "Which country is home to Volvo?",
+    "options": ["Norway", "Denmark", "Finland", "Sweden"],
+    "correct_answer": "Sweden"
+  },
+  {
+    "id": 6,
+    "question": "What does the 'i' in BMW i8 represent?",
+    "options": ["Innovation", "Intelligence", "Electric/Hybrid", "Italian"],
+    "correct_answer": "Electric/Hybrid"
+  },
+  {
+    "id": 7,
+    "question": "Which manufacturer makes the GT-R?",
+    "options": ["Honda", "Toyota", "Nissan", "Mazda"],
+    "correct_answer": "Nissan"
+  },
+  {
+    "id": 8,
+    "question": "What year was the first Porsche 911 introduced?",
+    "options": ["1963", "1965", "1967", "1969"],
+    "correct_answer": "1963"
+  },
+  {
+    "id": 9,
+    "question": "Which luxury brand is owned by Volkswagen Group?",
+    "options": ["Mercedes-Benz", "BMW", "Audi", "Lexus"],
+    "correct_answer": "Audi"
+  },
+  {
+    "id": 10,
+    "question": "What does WRX stand for in Subaru WRX?",
+    "options": ["World Rally eXperimental", "World Rally Cross", "World Racing eXtreme", "World Rally eXtended"],
+    "correct_answer": "World Rally eXperimental"
+  }
+]
